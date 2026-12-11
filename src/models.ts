@@ -17,6 +17,14 @@ export const ODDS_MODELS: readonly OddsModel[] = [
     vision: true,
   },
   {
+    id: 'clef-2',
+    name: 'Clef 2 (Cloudflare)',
+    workersAiId: '@cf/cloudflare/clef-2',
+    inputUsdPerMillion: 0.24,
+    contextWindow: 65536,
+    vision: true,
+  },
+  {
     id: 'clef-flash',
     name: 'Clef Flash (Cloudflare)',
     workersAiId: '@cf/cloudflare/clef-flash',

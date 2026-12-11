@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import type { JsonValue } from '@earendil-works/pi-ai';
 import { askOdds, type GatewayTarget, type OddsRequest, toWireQuestions } from '../src/client.ts';
+import { findOddsModel } from '../src/models.ts';
 
 const request: OddsRequest = {
   state: { text: 'Checkout is down' },
@@ -76,6 +77,17 @@ describe('askOdds', () => {
 
     expect(result).toMatchObject({ ok: false, status: 400 });
     expect(calls).toHaveLength(0);
+  });
+
+  test('routes clef-2 to @cf/cloudflare/clef-2', async () => {
+    const calls: RecordedCall[] = [];
+    const result = await askOdds(stubTarget(success(goodAnswers), 200, calls), 'clef-2', request);
+    expect(result.ok).toBe(true);
+    expect(findOddsModel('clef-2')?.workersAiId).toBe('@cf/cloudflare/clef-2');
+    expect(calls[0].url).toBe(
+      'https://gateway.ai.cloudflare.com/v1/acct/default/workers-ai/@cf/cloudflare/clef-2',
+    );
+    expect(JSON.parse(String(calls[0].init.body)).model).toBe('clef-2');
   });
 
   test('rejects unknown models before any network call', async () => {

@@ -49,6 +49,7 @@ r.answers.urgent.probability;
 | Pi id | Workers AI | Price |
 | --- | --- | --- |
 | `odds/clef` | `@cf/cloudflare/clef` | $0.24 / M input, 27B, vision |
+| `odds/clef-2` | `@cf/cloudflare/clef-2` | $0.24 / M input, vision |
 | `odds/clef-flash` | `@cf/cloudflare/clef-flash` | $0.038 / M input |
 
 ## Auth

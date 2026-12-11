@@ -102,12 +102,13 @@
   </section>
 
   <section class="mx-auto mt-24 max-w-[46rem]">
-    {@render heading('models', 'Two models. Pick by job.')}
+    {@render heading('models', 'Three models. Pick by job.')}
     <table class="w-full border-collapse text-left [&_td]:border-t [&_td]:border-ink/20 [&_td]:py-2 [&_td]:pr-3 [&_th]:pb-2 [&_th]:pr-3 [&_th]:font-normal [&_th]:tracking-wide [&_th]:[font-variant:small-caps]">
       <thead><tr><th>Model</th><th>Price</th><th>Context</th><th>Use it for</th></tr></thead>
       <tbody>
         <tr><td class="font-mono text-[.85rem]">odds/clef-flash</td><td class="font-mono text-[.85rem]">$0.038/M</td><td class="font-mono text-[.85rem]">24K</td><td>Volume. Pack up to 32 items per call. Triage and screening.</td></tr>
         <tr><td class="font-mono text-[.85rem]">odds/clef</td><td class="font-mono text-[.85rem]">$0.24/M</td><td class="font-mono text-[.85rem]">65K</td><td>Quality. One item per call. Checks, long documents, a second pass on a short list.</td></tr>
+        <tr><td class="font-mono text-[.85rem]">odds/clef-2</td><td class="font-mono text-[.85rem]">$0.24/M</td><td class="font-mono text-[.85rem]">65K</td><td>Newer quality model. One item per call. Better urgency ranking than clef in one test, a little slower.</td></tr>
       </tbody>
     </table>
     <p class="italic text-faded">Input tokens only; there is no output to pay for. Three question types: <code class="font-mono text-[.85em] not-italic">bool</code>, <code class="font-mono text-[.85em] not-italic">choice</code>, <code class="font-mono text-[.85em] not-italic">score</code>. Up to 64 questions per call.</p>
